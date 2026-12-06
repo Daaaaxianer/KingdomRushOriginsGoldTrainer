@@ -1,45 +1,43 @@
-# KingdomRushOriginsGoldTrainer
+# Kingdom Rush Origins Gold Trainer
 
-[简体中文](README.md) | English
+[简体中文](README.md) · English
 
-A portable Windows gold multiplier for **Kingdom Rush Origins on Steam**. Connect while the game is running and adjust gold income from **1× to 10×**.
+A portable Windows x64 trainer for the Steam edition of **Kingdom Rush Origins**. Set a **1×–10×** multiplier for gold earned from kills and early wave calls.
 
+![English interface preview](docs/screenshot-en.png)
 
+## Getting started
 
-![Trainer screenshot](docs/screenshot.png)
+1. Download `KingdomRushOriginsGoldTrainer.exe` from the [v0.2.0 release](https://github.com/Daaaaxianer/KingdomRushOriginsGoldTrainer/releases/tag/v0.2.0).
+2. Open the trainer and select **Connect to game**. You can do this before launching the game or after entering a level. Return to the game and resume if it is paused.
+3. Select a multiplier with the slider, plus and minus buttons, or arrow keys. Once the trainer shows **Connected**, the selected multiplier applies to new rewards.
+4. Select **简体中文** in the upper-right corner to switch languages. The trainer remembers your choice.
 
-## Usage
+| Action | Result |
+| --- | --- |
+| Reset to 1× | Normal gold income resumes. The trainer stays connected. |
+| Cancel | Stops the pending connection. You can try again. |
+| Disconnect or close the trainer | Normal gold income resumes. Keep the gold already earned. |
 
-1. Download `KingdomRushOriginsGoldTrainer.exe` from [Releases](https://github.com/Daaaaxianer/KingdomRushOriginsGoldTrainer/releases/latest).
-2. Open the trainer and click **连接游戏** (Connect). The game and trainer can be opened in either order.
-3. Launch the game through Steam and enter a level. The trainer waits until the level is ready and applies the selected multiplier. Use the slider, plus/minus buttons, or arrow keys to adjust it.
+Starting gold, tower prices, sell refunds, gems, and lives follow the game's original rules. If the trainer exits unexpectedly, normal gold income resumes after the heartbeat expires in about 2.5 seconds.
 
-The multiplier applies to enemy kills and early-wave rewards. Starting gold, building costs, tower refunds, gems, and lives follow the game's usual rules.
+## Compatibility and troubleshooting
 
-**恢复 1 倍** (Reset to 1×) keeps the connection. Disconnecting or closing the trainer restores normal future income. Gold already earned and game progress are retained. If the trainer exits unexpectedly, a heartbeat timeout restores 1× after about 2.5 seconds.
+- Requires Windows x64, .NET Framework 4.8, and the hash-verified Steam build. See [compatibility.json](compatibility.json) for the game executable and Lua runtime hashes.
+- While waiting for the game, launch the matching edition from Steam. While connecting, return to the game and resume gameplay. If a previous trainer version already connected to the running game, restart the game to load the new module.
+- Existing local saves are backed up to `%LOCALAPPDATA%\KROLocalGoldTrainer\存档备份` before the trainer connects. The module is extracted under `%TEMP%\KROLocalGoldTrainer`, and the game installation files stay intact.
+- The release includes `SHA256SUMS.txt`. Run `Get-FileHash .\KingdomRushOriginsGoldTrainer.exe` in PowerShell to verify the executable.
 
-## Compatibility and files
+## Build from source
 
-Requires Windows x64 and .NET Framework 4.8. The game executable and `lua51.dll` must match the SHA256 hashes in [compatibility.json](compatibility.json). Game updates may require a new trainer build. Run the game and trainer with the same user privileges.
-
-The EXE includes the bridge DLL. On first connection, it extracts the module to `%TEMP%/KROLocalGoldTrainer` and backs up existing local saves to `%LOCALAPPDATA%/KROLocalGoldTrainer/存档备份`.
-
-The trainer loads its DLL into the game process and handles gold rewards through Lua. The module is cleared when the game exits.
-
-Control interaction, UI scaling, background connection, and simulated-session tests pass. Live attachment and rewards in an actual level still need verification.
-
-## Build
-
-Requires Python 3.9+, the Windows .NET Framework x64 `csc.exe`, and MinGW-w64 x64 GCC.
+Requires Python 3.9+, the .NET Framework 4.x x64 C# compiler, and MinGW-w64 x64 GCC.
 
 ```powershell
-python scripts/build.py --test
+python scripts/build.py --test --screenshots
 ```
 
-Use `--gcc "path/to/gcc.exe"` if GCC is not on PATH. The EXE and `SHA256SUMS.txt` are written to `dist/`.
+Pass `--gcc "path\gcc.exe"` to supply the compiler path. The executable, ZIP, and checksums are built in `dist/`. Automated tests use a simulated session.
 
 ## License
 
-Adapted from [KingdomRushGoldTrainer](https://github.com/Daaaaxianer/KingdomRushGoldTrainer) under the [MIT License](LICENSE).
-
-This is an unofficial tool. Kingdom Rush and related trademarks belong to their respective owners.
+[MIT License](LICENSE). Unofficial tool. Kingdom Rush and related marks belong to their respective owners.
